@@ -17,6 +17,8 @@ create table if not exists public.ov_profiles (
 alter table public.ov_profiles enable row level security;
 drop policy if exists "ov_profiles read own" on public.ov_profiles;
 create policy "ov_profiles read own" on public.ov_profiles for select using (auth.uid() = id);
+drop policy if exists "ov_profiles insert own" on public.ov_profiles;
+create policy "ov_profiles insert own" on public.ov_profiles for insert with check (auth.uid() = id and plan = 'free');
 drop policy if exists "ov_profiles update own" on public.ov_profiles;
 -- users may edit their details but can never change their own plan
 create policy "ov_profiles update own" on public.ov_profiles for update using (auth.uid() = id)
