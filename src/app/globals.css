@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --forest:#01311d; --lime:#bff102; --cream:#fbfaf7; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--forest); font-family: Outfit, "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--lime); color: var(--forest); }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-[60px]; }
+  .btn { @apply inline-flex items-center justify-center gap-3 rounded-pill px-6 py-3 text-[17px] font-normal transition-all duration-200 select-none whitespace-nowrap; }
+  .btn-lime { @apply btn bg-lime text-forest hover:bg-lime-600; }
+  .btn-outline { @apply btn border-[1.5px] border-forest text-forest hover:bg-forest hover:text-white; }
+  .btn-outline-light { @apply btn border-[1.5px] border-lime text-lime hover:bg-lime hover:text-forest; }
+  .btn-dark { @apply btn bg-forest text-white hover:bg-forest-700; }
+  .btn .arrow { @apply grid h-8 w-8 place-items-center rounded-full bg-forest text-lime transition-transform duration-200; }
+  .btn-lime .arrow { @apply bg-white text-forest; }
+  .btn:hover .arrow { transform: translateX(3px); }
+  .h-display { @apply text-[44px] leading-[1.08] tracking-[-0.02em] sm:text-[60px] lg:text-[76px] font-normal; }
+  .h-section { @apply text-[34px] leading-[1.1] tracking-[-0.015em] sm:text-[44px] lg:text-[56px] font-normal; }
+  .h-card { @apply text-[24px] leading-tight sm:text-[28px] font-normal; }
+  .lead { @apply text-[17px] leading-[1.55] text-ink-soft sm:text-[19px]; }
+  .card { @apply rounded-card border border-forest/10 bg-cream-2 shadow-card; }
+  .field { @apply w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-[16px] text-forest outline-none transition focus:border-forest focus:ring-2 focus:ring-lime; }
+  .label { @apply mb-1.5 block text-sm font-medium text-forest; }
+  .chip { @apply inline-flex items-center rounded-md bg-forest/[.06] px-2 py-0.5 text-xs text-forest; }
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee 38s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.reveal { animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .marquee, .reveal { animation: none; } }
